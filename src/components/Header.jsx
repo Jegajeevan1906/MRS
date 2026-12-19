@@ -78,28 +78,28 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       {/* Main Header Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-6 sm:px-4 sm:py-3">
         {/* Left: Mobile Menu + Brand Identity */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-navy-950 transition-colors hover:bg-slate-100 lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-navy-950 transition-colors hover:bg-slate-100 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 font-display text-base font-extrabold tracking-tight text-white shadow-sm">
+          <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900 font-display text-sm font-extrabold tracking-tight text-white shadow-sm sm:h-10 sm:w-10 sm:text-base">
               MRS
             </div>
-            <div className="leading-tight">
-              <span className="block font-display text-base font-bold tracking-tight text-navy-950 sm:text-lg">
+            <div className="min-w-0 leading-tight">
+              <span className="block truncate font-display text-sm font-bold tracking-tight text-navy-950 sm:text-lg">
                 Modern Radio Service
               </span>
-              <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <MapPin className="h-3 w-3 text-crimson-600" />
+              <span className="flex items-center gap-1 truncate text-[10px] font-medium text-slate-500 sm:text-[11px]">
+                <MapPin className="h-3 w-3 shrink-0 text-crimson-600" />
                 Kumbakonam, Tamil Nadu
               </span>
             </div>
@@ -249,25 +249,68 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Search Bar */}
-      <div className="border-t border-slate-100 px-4 py-2 md:hidden">
+      {/* Mobile Search Bar with Live Results */}
+      <div className="relative border-t border-slate-100 px-3 py-2 md:hidden">
         <form onSubmit={handleSearchSubmit} className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
           <input
             type="search"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => setSearchFocused(true)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setSearchFocused(true);
+            }}
             placeholder="Search appliances, TVs, brands..."
             aria-label="Search products on mobile"
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-16 text-sm text-slate-900 focus:border-navy-900 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-16 text-base text-slate-900 focus:border-navy-900 focus:bg-white focus:outline-none sm:text-sm"
           />
           <button
             type="submit"
-            className="absolute right-1.5 rounded bg-navy-900 px-2.5 py-1 text-xs font-semibold text-white"
+            className="absolute right-1.5 rounded bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white"
           >
             Go
           </button>
         </form>
+
+        {searchFocused && searchQuery.trim().length >= 2 && (
+          <div className="absolute left-3 right-3 top-full z-50 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+            {searchResults.length > 0 ? (
+              <ul className="divide-y divide-slate-100">
+                {searchResults.map((product) => (
+                  <li key={product.id}>
+                    <Link
+                      to={`/product/${product.slug}`}
+                      onClick={() => setSearchFocused(false)}
+                      className="flex items-center gap-3 px-3 py-2.5 active:bg-slate-50"
+                    >
+                      <MediaRenderer
+                        src={product.images[0]}
+                        alt={product.name}
+                        className="h-10 w-10 shrink-0 rounded bg-slate-50 object-contain p-1"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-navy-950">
+                          {product.name}
+                        </p>
+                        <p className="truncate text-xs text-slate-500">
+                          {product.brand} • {product.categoryName}
+                        </p>
+                      </div>
+                      <span className="shrink-0 text-xs font-bold text-navy-900">
+                        {formatINR(product.price)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="px-4 py-3 text-center text-xs text-slate-500">
+                No sample products matched &ldquo;{searchQuery.trim()}&rdquo;.
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Secondary Desktop Navigation */}

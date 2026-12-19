@@ -16,7 +16,7 @@ export default function CategoryCard({ category }) {
           className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>
-      <div className="flex flex-1 items-center justify-between gap-2 border-t border-slate-100 p-3.5">
+      <div className="flex flex-1 items-center justify-between gap-2 border-t border-slate-100 p-2.5 sm:p-3.5">
         <div className="min-w-0">
           <h3 className="truncate font-display text-sm font-semibold text-navy-950 group-hover:text-crimson-600 sm:text-base">
             {category.name}

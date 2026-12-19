@@ -97,7 +97,7 @@ export default function ProductCard({ product }) {
             type="button"
             disabled={!product.inStock}
             onClick={() => addToCart(product, 1)}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
             <ShoppingCart className="h-3.5 w-3.5" />
             {product.inStock ? 'Add to Cart' : 'Unavailable'}
@@ -105,7 +105,7 @@ export default function ProductCard({ product }) {
           <Link
             to={`/product/${product.slug}`}
             aria-label={`View details for ${product.name}`}
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-navy-900 hover:text-navy-900"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-navy-900 hover:text-navy-900"
           >
             <Eye className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Details</span>

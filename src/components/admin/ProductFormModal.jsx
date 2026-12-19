@@ -161,11 +161,11 @@ export default function ProductFormModal({ product, onClose, onSave }) {
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/60 p-2 backdrop-blur-xs sm:p-4"
       onClick={onClose}
     >
       <div
-        className="my-6 w-full max-w-3xl rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="my-2 w-full max-w-3xl rounded-2xl border border-slate-200 bg-white shadow-2xl sm:my-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
@@ -414,29 +414,31 @@ export default function ProductFormModal({ product, onClose, onSave }) {
             </div>
             <div className="space-y-2">
               {specRows.map((row, idx) => (
-                <div key={idx} className="flex items-center gap-2">
+                <div key={idx} className="flex flex-col gap-2 rounded-lg border border-slate-100 bg-slate-50/70 p-2 sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0">
                   <input
                     type="text"
                     value={row.key}
                     onChange={(e) => handleSpecChange(idx, 'key', e.target.value)}
                     placeholder="Spec name (e.g., Capacity)"
-                    className="w-1/3 rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-navy-900 focus:outline-none sm:w-1/3"
                   />
-                  <input
-                    type="text"
-                    value={row.value}
-                    onChange={(e) => handleSpecChange(idx, 'value', e.target.value)}
-                    placeholder="Value (e.g., 322 Litres)"
-                    className="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveSpecRow(idx)}
-                    aria-label="Remove specification row"
-                    className="rounded p-1.5 text-slate-400 hover:bg-slate-100 hover:text-crimson-600"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex flex-1 items-center gap-2">
+                    <input
+                      type="text"
+                      value={row.value}
+                      onChange={(e) => handleSpecChange(idx, 'value', e.target.value)}
+                      placeholder="Value (e.g., 322 Litres)"
+                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveSpecRow(idx)}
+                      aria-label="Remove specification row"
+                      className="rounded p-1.5 text-slate-400 hover:bg-slate-100 hover:text-crimson-600"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

@@ -112,7 +112,7 @@ export default function CartPage() {
                     type="button"
                     onClick={() => updateQuantity(item.id, item.quantity - 1)}
                     aria-label="Decrease quantity"
-                    className="flex h-9 w-8 items-center justify-center text-slate-600 hover:bg-slate-100"
+                    className="flex h-10 w-10 items-center justify-center text-slate-600 hover:bg-slate-100 sm:h-9 sm:w-8"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -123,7 +123,7 @@ export default function CartPage() {
                     type="button"
                     onClick={() => updateQuantity(item.id, item.quantity + 1)}
                     aria-label="Increase quantity"
-                    className="flex h-9 w-8 items-center justify-center text-slate-600 hover:bg-slate-100"
+                    className="flex h-10 w-10 items-center justify-center text-slate-600 hover:bg-slate-100 sm:h-9 sm:w-8"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>

@@ -255,10 +255,10 @@ export default function ProductDetailPage() {
                 {Object.entries(product.specifications).map(([key, value]) => (
                   <div
                     key={key}
-                    className="grid grid-cols-3 gap-4 bg-white px-4 py-3 even:bg-slate-50"
+                    className="grid grid-cols-1 gap-1 bg-white px-4 py-3 even:bg-slate-50 sm:grid-cols-3 sm:gap-4"
                   >
-                    <dt className="font-medium text-slate-500">{key}</dt>
-                    <dd className="col-span-2 font-semibold text-navy-950">{value}</dd>
+                    <dt className="text-xs font-medium text-slate-500 sm:text-sm">{key}</dt>
+                    <dd className="font-semibold text-navy-950 sm:col-span-2">{value}</dd>
                   </div>
                 ))}
               </dl>

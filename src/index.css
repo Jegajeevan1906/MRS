@@ -14,6 +14,12 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -61,6 +67,13 @@
 .mrs-swiper .swiper-button-prev::after {
   font-size: 14px;
   font-weight: 700;
+}
+
+@media (max-width: 639px) {
+  .mrs-swiper .swiper-button-next,
+  .mrs-swiper .swiper-button-prev {
+    display: none;
+  }
 }
 
 .mrs-swiper .swiper-pagination-bullet-active {

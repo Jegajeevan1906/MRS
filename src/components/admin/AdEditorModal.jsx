@@ -29,6 +29,7 @@ export default function AdEditorModal({ ad, onClose, onSave }) {
 
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [mobileTab, setMobileTab] = useState('form');
 
   const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -113,15 +114,15 @@ export default function AdEditorModal({ ad, onClose, onSave }) {
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/65 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/65 p-2 backdrop-blur-xs sm:p-4"
       onClick={onClose}
     >
       <div
-        className="my-6 w-full max-w-6xl rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="my-2 w-full max-w-6xl rounded-2xl border border-slate-200 bg-white shadow-2xl sm:my-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <h2 className="font-display text-lg font-bold text-navy-950">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4">
+          <h2 className="font-display text-base font-bold text-navy-950 sm:text-lg">
             {isEditing ? 'Edit Advertisement' : 'Create Advertisement'}
           </h2>
           <button
@@ -134,9 +135,40 @@ export default function AdEditorModal({ ad, onClose, onSave }) {
           </button>
         </div>
 
-        <div className="grid gap-6 p-6 lg:grid-cols-12">
+        {/* Mobile Tab Switcher (Form vs Live Preview) */}
+        <div className="flex border-b border-slate-200 bg-slate-50 px-4 py-2 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileTab('form')}
+            className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
+              mobileTab === 'form'
+                ? 'bg-white text-navy-950 shadow-xs'
+                : 'text-slate-500'
+            }`}
+          >
+            Edit Details
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('preview')}
+            className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
+              mobileTab === 'preview'
+                ? 'bg-white text-navy-950 shadow-xs'
+                : 'text-slate-500'
+            }`}
+          >
+            Live Preview
+          </button>
+        </div>
+
+        <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-12">
           {/* Left: Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            className={`space-y-4 lg:col-span-7 ${
+              mobileTab === 'preview' ? 'hidden lg:block' : 'block'
+            }`}
+          >
             {error && (
               <div className="rounded-lg border border-crimson-200 bg-crimson-50 px-4 py-2.5 text-xs font-semibold text-crimson-700">
                 {error}
@@ -431,7 +463,11 @@ export default function AdEditorModal({ ad, onClose, onSave }) {
           </form>
 
           {/* Right: Live Advertisement Preview */}
-          <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-900 p-5 lg:col-span-5">
+          <div
+            className={`flex flex-col rounded-2xl border border-slate-200 bg-slate-900 p-4 sm:p-5 lg:col-span-5 ${
+              mobileTab === 'form' ? 'hidden lg:flex' : 'flex'
+            }`}
+          >
             <div className="mb-4 flex items-center justify-between text-xs text-slate-300">
               <span className="inline-flex items-center gap-1.5 font-semibold text-white">
                 <Eye className="h-4 w-4 text-emerald-400" />

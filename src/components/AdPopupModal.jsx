@@ -39,7 +39,7 @@ export function AdPopupContent({
   const showSeeButton = ctaText.length > 0;
 
   return (
-    <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+    <div className="relative max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
       {/* Top-right X close icon */}
       <button
         type="button"
@@ -52,7 +52,7 @@ export function AdPopupContent({
 
       {/* Media Section */}
       {(hasMediaVideo || hasMediaImage) && (
-        <div className="relative max-h-[340px] w-full overflow-hidden bg-slate-950">
+        <div className="relative max-h-[220px] w-full overflow-hidden bg-slate-950 sm:max-h-[340px]">
           {hasMediaVideo ? (
             <MediaRenderer
               src={ad.videoRef}
@@ -62,13 +62,13 @@ export function AdPopupContent({
               muted
               loop
               playsInline
-              className="max-h-[340px] w-full object-contain"
+              className="max-h-[220px] w-full object-contain sm:max-h-[340px]"
             />
           ) : (
             <MediaRenderer
               src={ad.imageRef}
               alt={ad.title || ad.name || 'Promotional Advertisement'}
-              className="max-h-[340px] w-full object-cover"
+              className="max-h-[220px] w-full object-cover sm:max-h-[340px]"
             />
           )}
         </div>
