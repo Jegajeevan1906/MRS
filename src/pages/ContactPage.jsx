@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Send, MapPin, ExternalLink, Info } from 'lucide-react';
+import { Send, MapPin, Info } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SHOWROOMS, BUSINESS_INFO } from '../data/stores';
 import { useToast } from '../context/ToastContext';
 
@@ -200,24 +201,18 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <a
-                href={BUSINESS_INFO.officialWebsite}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/stores"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
               >
-                Official Website
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={BUSINESS_INFO.justdialListing}
-                target="_blank"
-                rel="noreferrer"
+                View Showrooms
+              </Link>
+              <Link
+                to="/products"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-navy-950 hover:bg-slate-100"
               >
-                Justdial Listing
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+                Browse Products
+              </Link>
             </div>
           </div>
         </div>

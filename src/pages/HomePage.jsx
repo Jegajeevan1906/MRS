@@ -7,7 +7,6 @@ import {
   Headphones,
   Wrench,
   MapPin,
-  ExternalLink,
   Mail,
   Sparkles,
   MessageSquare,
@@ -19,7 +18,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { BRANDS } from '../data/brands';
-import { SHOWROOMS, BUSINESS_INFO } from '../data/stores';
+import { SHOWROOMS } from '../data/stores';
 import { useStore } from '../context/StoreContext';
 import SectionHeading from '../components/SectionHeading';
 import CategoryCard from '../components/CategoryCard';
@@ -302,17 +301,12 @@ export default function HomePage() {
                   >
                     Send Showroom Enquiry
                   </Link>
-                  {store.justdialUrl && (
-                    <a
-                      href={store.justdialUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-navy-900 hover:text-navy-900"
-                    >
-                      View Justdial Listing
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                  <Link
+                    to="/stores"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-navy-900 hover:text-navy-900"
+                  >
+                    View Showroom Info
+                  </Link>
                 </div>
               </div>
             ))}
@@ -339,15 +333,12 @@ export default function HomePage() {
               <MessageSquare className="h-4 w-4 text-crimson-600" />
               Contact &amp; Enquiry
             </Link>
-            <a
-              href={BUSINESS_INFO.officialWebsite}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/stores"
               className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Official Website
-              <ExternalLink className="h-4 w-4" />
-            </a>
+              Our Showrooms
+            </Link>
           </div>
         </div>
       </section>

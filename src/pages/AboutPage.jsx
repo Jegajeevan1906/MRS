@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ExternalLink, ShieldCheck, Building2 } from 'lucide-react';
+import { MapPin, ShieldCheck, Building2 } from 'lucide-react';
 import { BUSINESS_INFO, SHOWROOMS } from '../data/stores';
 
 export default function AboutPage() {
@@ -38,24 +38,18 @@ export default function AboutPage() {
             </li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={BUSINESS_INFO.officialWebsite}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/products"
               className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
             >
-              Visit Official Website
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={BUSINESS_INFO.justdialListing}
-              target="_blank"
-              rel="noreferrer"
+              Browse Products
+            </Link>
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-navy-950 hover:bg-slate-50"
             >
-              Justdial Listing
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+              Contact Us
+            </Link>
           </div>
         </div>
 

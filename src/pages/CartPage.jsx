@@ -191,15 +191,21 @@ export default function CartPage() {
 
             <div className="mt-5 space-y-2.5">
               <Link
-                to="/contact"
+                to="/checkout"
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-crimson-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-crimson-700"
               >
-                Enquire About Cart Items
+                Proceed to Secure Checkout
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/products"
+                to="/contact"
                 className="flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-navy-950 hover:bg-slate-100"
+              >
+                Enquire About Cart Items
+              </Link>
+              <Link
+                to="/products"
+                className="flex w-full items-center justify-center rounded-lg px-5 py-2 text-xs font-semibold text-slate-600 hover:text-navy-950"
               >
                 Continue Shopping
               </Link>

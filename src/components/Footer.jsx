@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ExternalLink, ShieldCheck, Globe } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { BUSINESS_INFO, SHOWROOMS } from '../data/stores';
 import { useStore } from '../context/StoreContext';
 
@@ -30,29 +30,6 @@ export default function Footer() {
               Electronics and home appliances retailer in Kumbakonam, Tamil Nadu.{' '}
               {BUSINESS_INFO.establishedYearNote}.
             </p>
-            <div className="mt-4 space-y-2 text-xs">
-              <a
-                href={BUSINESS_INFO.officialWebsite}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white"
-              >
-                <Globe className="h-3.5 w-3.5 text-sky-400" />
-                modernradioservice.com
-                <ExternalLink className="h-3 w-3" />
-              </a>
-              <br />
-              <a
-                href={BUSINESS_INFO.justdialListing}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                Justdial Business Listing
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}

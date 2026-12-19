@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ExternalLink, AlertCircle, MessageSquare } from 'lucide-react';
-import { SHOWROOMS, BUSINESS_INFO } from '../data/stores';
+import { MapPin, AlertCircle, MessageSquare } from 'lucide-react';
+import { SHOWROOMS } from '../data/stores';
 
 export default function StoresPage() {
   return (
@@ -60,26 +60,12 @@ export default function StoresPage() {
                 <MessageSquare className="h-3.5 w-3.5" />
                 Send Store Enquiry
               </Link>
-              {store.justdialUrl && (
-                <a
-                  href={store.justdialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold text-navy-950 hover:bg-slate-50"
-                >
-                  Justdial Listing
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
-              <a
-                href={BUSINESS_INFO.officialWebsite}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold text-navy-950 hover:bg-slate-50"
               >
-                Official Website
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+                Browse Appliances
+              </Link>
             </div>
           </div>
         ))}
