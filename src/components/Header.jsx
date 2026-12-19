@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -62,6 +63,15 @@ export default function Header() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -341,70 +351,90 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+      {/* Mobile Navigation Drawer rendered via Portal to avoid header backdrop-blur containing block */}
+      {mobileMenuOpen &&
+        createPortal(
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded bg-navy-900 font-display text-xs font-bold text-white">
-                  MRS
-                </span>
-                <span className="font-display text-sm font-bold text-navy-950">
-                  Modern Radio Service
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-3 py-4">
-              <ul className="space-y-1">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      end={item.to === '/'}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium ${
-                          isActive
-                            ? 'bg-navy-900 text-white'
-                            : 'text-slate-700 hover:bg-slate-100'
-                        }`
-                      }
-                    >
-                      <span>{item.label}</span>
-                      <ChevronRight className="h-4 w-4 opacity-50" />
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 border-t border-slate-200 pt-4">
-                <Link
-                  to="/stores"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            className="fixed inset-0 z-[100] flex lg:hidden"
+          >
+            <div
+              className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <div className="relative z-10 flex h-[100dvh] w-80 max-w-[85vw] flex-col bg-white shadow-2xl">
+              <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded bg-navy-900 font-display text-xs font-bold text-white">
+                    MRS
+                  </span>
+                  <span className="font-display text-sm font-bold text-navy-950">
+                    Modern Radio Service
+                  </span>
+                </div>
+                <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2.5 text-sm font-semibold text-navy-950"
+                  aria-label="Close navigation menu"
+                  className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
                 >
-                  <MapPin className="h-4 w-4 text-crimson-600" />
-                  Kumbakonam Showrooms
-                </Link>
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-3 py-4">
+                <ul className="space-y-1">
+                  {NAV_LINKS.map((item) => (
+                    <li key={item.to}>
+                      <NavLink
+                        to={item.to}
+                        end={item.to === '/'}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={({ isActive }) =>
+                          `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium ${
+                            isActive
+                              ? 'bg-navy-900 text-white'
+                              : 'text-slate-700 hover:bg-slate-100'
+                          }`
+                        }
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className="h-4 w-4 opacity-50" />
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 space-y-2 border-t border-slate-200 pt-4">
+                  <Link
+                    to="/stores"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2.5 text-sm font-semibold text-navy-950"
+                  >
+                    <MapPin className="h-4 w-4 text-crimson-600" />
+                    Kumbakonam Showrooms
+                  </Link>
+                  <Link
+                    to="/wishlist"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-navy-950"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Heart className="h-4 w-4 text-crimson-600" />
+                      Wishlist
+                    </span>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">
+                      {wishlistCount}
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </header>
   );
 }
