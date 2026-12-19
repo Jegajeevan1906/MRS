@@ -1,36 +1,5 @@
 // Validation & formatting helpers for MRS Checkout
 
-export function validateCustomerDetails(customer) {
-  const errors = {};
-  if (!customer.fullName?.trim() || customer.fullName.trim().length < 2) {
-    errors.fullName = 'Please enter your full name.';
-  }
-  const mobileDigits = (customer.mobile || '').replace(/\D/g, '');
-  if (!/^[6-9]\d{9}$/.test(mobileDigits)) {
-    errors.mobile = 'Enter a valid 10-digit Indian mobile number.';
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((customer.email || '').trim())) {
-    errors.email = 'Enter a valid email address.';
-  }
-  if (!customer.address?.trim() || customer.address.trim().length < 8) {
-    errors.address = 'Enter your complete delivery address.';
-  }
-  if (!customer.city?.trim()) {
-    errors.city = 'City is required.';
-  }
-  if (!customer.state?.trim()) {
-    errors.state = 'State is required.';
-  }
-  const pinDigits = (customer.pinCode || '').replace(/\D/g, '');
-  if (!/^\d{6}$/.test(pinDigits)) {
-    errors.pinCode = 'Enter a valid 6-digit PIN code.';
-  }
-  return {
-    isValid: Object.keys(errors).length === 0,
-    errors,
-  };
-}
-
 export function validateUpiId(upiId) {
   const trimmed = (upiId || '').trim();
   if (!trimmed) return { isValid: false, error: 'Enter your UPI ID (e.g., name@okaxis).' };
@@ -147,3 +116,4 @@ export function calculateSampleEmi({ principal, tenureMonths, annualInterestRate
     totalPayable,
   };
 }
+

@@ -168,3 +168,4 @@ export default function EmiPayment({ amount, value, onChange }) {
     </div>
   );
 }
+

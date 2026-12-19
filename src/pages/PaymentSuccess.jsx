@@ -40,7 +40,7 @@ export default function PaymentSuccess() {
             Payment Successful (Demo)
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
-            Thank you, {lastPaymentResult.customerName}. Your demo checkout flow completed.
+            Your demo checkout flow completed.
           </p>
         </div>
 
@@ -118,3 +118,4 @@ export default function PaymentSuccess() {
     </div>
   );
 }
+

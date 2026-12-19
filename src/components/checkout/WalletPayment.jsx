@@ -76,3 +76,4 @@ export default function WalletPayment({ value, onChange }) {
     </div>
   );
 }
+

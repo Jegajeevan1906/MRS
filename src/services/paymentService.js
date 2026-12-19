@@ -34,7 +34,6 @@ export const paymentService = {
     gateway = SUPPORTED_GATEWAYS.RAZORPAY,
     amount,
     paymentMethodLabel,
-    customer,
     items,
     simulatedOutcome = 'success',
   }) {
@@ -48,8 +47,6 @@ export const paymentService = {
       orderId,
       amount,
       paymentMethod: paymentMethodLabel,
-      customerName: customer.fullName,
-      customerCity: customer.city,
       items: items.map((item) => ({
         id: item.id,
         name: item.name,
@@ -98,3 +95,4 @@ export const paymentService = {
     };
   },
 };
+

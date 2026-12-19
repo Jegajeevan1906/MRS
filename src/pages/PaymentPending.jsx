@@ -97,3 +97,4 @@ export default function PaymentPending() {
     </div>
   );
 }
+

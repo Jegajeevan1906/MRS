@@ -73,7 +73,7 @@ export default function PaymentMethodSelector({
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
       <div className="mb-4 border-b border-slate-100 pb-3.5">
         <h2 className="font-display text-base font-bold text-navy-950 sm:text-lg">
-          2. Select Payment Method
+          1. Select Payment Method
         </h2>
         <p className="text-xs text-slate-500">
           Choose one payment option below to continue
@@ -175,3 +175,4 @@ export default function PaymentMethodSelector({
     </section>
   );
 }
+

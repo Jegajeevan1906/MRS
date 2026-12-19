@@ -110,3 +110,4 @@ export default function NetBankingPayment({ value, onChange }) {
     </div>
   );
 }
+

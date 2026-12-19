@@ -12,12 +12,10 @@ import { useCart } from '../context/CartContext';
 import { useCheckout } from '../context/CheckoutContext';
 import { formatINR } from '../utils/formatters';
 import {
-  validateCustomerDetails,
   validateUpiId,
   validateCardDetails,
 } from '../utils/paymentValidation';
 import { paymentService, SUPPORTED_GATEWAYS } from '../services/paymentService';
-import CustomerDetails from '../components/checkout/CustomerDetails';
 import OrderSummary from '../components/checkout/OrderSummary';
 import PaymentMethodSelector, {
   PAYMENT_METHODS,
@@ -26,8 +24,6 @@ import PaymentMethodSelector, {
 export default function Checkout() {
   const { items, itemCount, subtotal, totalSavings, clearCart } = useCart();
   const {
-    customer,
-    updateCustomer,
     selectedMethod,
     setSelectedMethod,
     setLastPaymentResult,
@@ -66,11 +62,6 @@ export default function Checkout() {
   const [simulatedOutcome, setSimulatedOutcome] = useState('success');
   const [processing, setProcessing] = useState(false);
 
-  const customerValidation = useMemo(
-    () => validateCustomerDetails(customer),
-    [customer]
-  );
-
   const isPaymentMethodValid = useMemo(() => {
     if (!selectedMethod) return false;
     if (selectedMethod === 'upi') {
@@ -104,7 +95,6 @@ export default function Checkout() {
 
   const canSubmit =
     items.length > 0 &&
-    customerValidation.isValid &&
     isPaymentMethodValid &&
     termsAccepted &&
     !processing;
@@ -115,7 +105,7 @@ export default function Checkout() {
     e.preventDefault();
     setShowValidation(true);
 
-    if (!customerValidation.isValid || !isPaymentMethodValid || !termsAccepted) {
+    if (!isPaymentMethodValid || !termsAccepted) {
       return;
     }
 
@@ -125,7 +115,6 @@ export default function Checkout() {
         gateway: SUPPORTED_GATEWAYS.RAZORPAY,
         amount: finalTotal,
         paymentMethodLabel: selectedMethodObj?.name || selectedMethod,
-        customer,
         items,
         simulatedOutcome,
       });
@@ -206,15 +195,8 @@ export default function Checkout() {
         </div>
 
         <form onSubmit={handlePayNow} className="grid gap-6 lg:grid-cols-12">
-          {/* Left Section: Customer Info + Payment Methods + Final Payment */}
+          {/* Left Section: Payment Methods + Final Payment */}
           <div className="space-y-6 lg:col-span-7 xl:col-span-8">
-            <CustomerDetails
-              customer={customer}
-              onChange={updateCustomer}
-              errors={customerValidation.errors}
-              showErrors={showValidation}
-            />
-
             <PaymentMethodSelector
               selectedMethod={selectedMethod}
               onSelectMethod={setSelectedMethod}
@@ -239,7 +221,7 @@ export default function Checkout() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                 <div>
                   <h2 className="font-display text-base font-bold text-navy-950 sm:text-lg">
-                    3. Review &amp; Confirm Payment
+                    2. Review &amp; Confirm Payment
                   </h2>
                   <p className="text-xs text-slate-500">
                     Selected Method:{' '}
@@ -317,14 +299,14 @@ export default function Checkout() {
 
                 {privacyOpen && (
                   <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
-                    <strong>Privacy &amp; Security Notice:</strong> Customer delivery inputs are kept temporarily in your browser session for demo continuity. Card numbers and CVV are never stored, logged, or transmitted.
+                    <strong>Privacy &amp; Security Notice:</strong> Card numbers and CVV are never stored, logged, or transmitted in this frontend demo.
                   </div>
                 )}
               </div>
 
-              {showValidation && (!customerValidation.isValid || !isPaymentMethodValid || !termsAccepted) && (
+              {showValidation && (!isPaymentMethodValid || !termsAccepted) && (
                 <p className="mt-3 text-xs font-semibold text-crimson-600">
-                  Please complete all required customer details, valid payment information, and accept the Terms &amp; Conditions.
+                  Please enter valid payment information and accept the Terms &amp; Conditions.
                 </p>
               )}
 
@@ -372,3 +354,4 @@ export default function Checkout() {
     </div>
   );
 }
+
